@@ -2070,219 +2070,219 @@ let isRepositioning = false; // Flag to prevent repeated alerts and infinite loo
 
 let previousAngle = null;  // Store the previous angle value
 
-canvas.on('object:modified', function (event) {
-    const obj = event.target;
+// canvas.on('object:modified', function (event) {
+//     const obj = event.target;
 
-    // Check if the angle has changed (indicating rotation)
-    if (obj.angle !== previousAngle) {
-        // Only proceed if rotation has occurred
-        console.log('Object was rotated.');
+//     // Check if the angle has changed (indicating rotation)
+//     if (obj.angle !== previousAngle) {
+//         // Only proceed if rotation has occurred
+//         console.log('Object was rotated.');
 
-        // Update the coordinates after rotation
-        obj.setCoords();
+//         // Update the coordinates after rotation
+//         obj.setCoords();
 
-        // Store the new angle as previousAngle for the next modification
-        previousAngle = obj.angle;
+//         // Store the new angle as previousAngle for the next modification
+//         previousAngle = obj.angle;
 
-        // Handle specific objects, e.g., businessText
-        if (obj.className == 'businessText') {
-            textProperties = {
-                top: obj.top,
-                left: obj.left
-            };
-        }
-        else if (obj.className == 'logo') {
-            logoProperties = {
-                top: obj.top,
-                left: obj.left
-            };
-        }
-        else if (obj.className == 'qrImage') {
-            qrProperties = {
-                top: obj.top,
-                left: obj.left
-            };
-        }
-        else if (obj.className == 'promotionImage') {
-            imageProperties = {
-                top: obj.top,
-                left: obj.left
-            };
-        }
-        else if (obj.className == 'addressText') {
-            addressProperties = {
-                top: obj.top,
-                left: obj.left
-            };
-        }
-    }
-    else {
-        // console.log("Some other modification (not rotation) was made.");
-        if (isRepositioning) return; // Prevent re-triggering during repositioning
+//         // Handle specific objects, e.g., businessText
+//         if (obj.className == 'businessText') {
+//             textProperties = {
+//                 top: obj.top,
+//                 left: obj.left
+//             };
+//         }
+//         else if (obj.className == 'logo') {
+//             logoProperties = {
+//                 top: obj.top,
+//                 left: obj.left
+//             };
+//         }
+//         else if (obj.className == 'qrImage') {
+//             qrProperties = {
+//                 top: obj.top,
+//                 left: obj.left
+//             };
+//         }
+//         else if (obj.className == 'promotionImage') {
+//             imageProperties = {
+//                 top: obj.top,
+//                 left: obj.left
+//             };
+//         }
+//         else if (obj.className == 'addressText') {
+//             addressProperties = {
+//                 top: obj.top,
+//                 left: obj.left
+//             };
+//         }
+//     }
+//     else {
+//         // console.log("Some other modification (not rotation) was made.");
+//         if (isRepositioning) return; // Prevent re-triggering during repositioning
     
-        const obj = event.target;
-        obj.setCoords()
-        const canvasWidth = canvas.width;
-        const canvasHeight = canvas.height;
+//         const obj = event.target;
+//         obj.setCoords()
+//         const canvasWidth = canvas.width;
+//         const canvasHeight = canvas.height;
     
-        // Calculate object boundaries considering scale
-        const boundingRect = obj.getBoundingRect();
+//         // Calculate object boundaries considering scale
+//         const boundingRect = obj.getBoundingRect();
 
-         const left = boundingRect.left;
-        const top = boundingRect.top;
-        const right = left + boundingRect.width;
-        const bottom = top + boundingRect.height;
+//          const left = boundingRect.left;
+//         const top = boundingRect.top;
+//         const right = left + boundingRect.width;
+//         const bottom = top + boundingRect.height;
     
-        // Apply different edge thresholds for left and right for 'secondTwo' pattern
+//         // Apply different edge thresholds for left and right for 'secondTwo' pattern
     
-        // Check if object is near or outside the canvas boundaries
-        const isOutOfBounds =
-            (left < 0 || right > canvasWidth || top < 0 || bottom > canvasHeight);
+//         // Check if object is near or outside the canvas boundaries
+//         const isOutOfBounds =
+//             (left < 0 || right > canvasWidth || top < 0 || bottom > canvasHeight);
     
-        if (isOutOfBounds) {
-            isRepositioning = true;
+//         if (isOutOfBounds) {
+//             isRepositioning = true;
     
-            // Reposition the object based on its stored properties
-            if (obj.className === 'businessText') {
-                let textProps = textProperties;
-                // alert("Company text was too close to the edges and moved")
-                obj.animate({ left: textProps.left, top: textProps.top },
-                    {
-                        duration: 500,
-                        onChange: canvas.renderAll.bind(canvas),
-                        onComplete: function () {
-                            canvas.discardActiveObject();
-                            canvas.renderAll();
+//             // Reposition the object based on its stored properties
+//             if (obj.className === 'businessText') {
+//                 let textProps = textProperties;
+//                 // alert("Company text was too close to the edges and moved")
+//                 obj.animate({ left: textProps.left, top: textProps.top },
+//                     {
+//                         duration: 500,
+//                         onChange: canvas.renderAll.bind(canvas),
+//                         onComplete: function () {
+//                             canvas.discardActiveObject();
+//                             canvas.renderAll();
     
-                            // Re-enable moving after animation
-                            setTimeout(() => {
-                                isRepositioning = false;
+//                             // Re-enable moving after animation
+//                             setTimeout(() => {
+//                                 isRepositioning = false;
     
-                            }, 100);
-                        }
-                    }
-                );
-            }
+//                             }, 100);
+//                         }
+//                     }
+//                 );
+//             }
     
-            if (obj.className === 'logo') {
-                let logoProps = logoProperties;
-                // alert("Logo too was close to the edges and moved")
-                obj.animate({ left: logoProps.left, top: logoProps.top },
-                    {
-                        duration: 500,
-                        onChange: canvas.renderAll.bind(canvas),
-                        onComplete: function () {
-                            canvas.discardActiveObject();
-                            canvas.renderAll();
+//             if (obj.className === 'logo') {
+//                 let logoProps = logoProperties;
+//                 // alert("Logo too was close to the edges and moved")
+//                 obj.animate({ left: logoProps.left, top: logoProps.top },
+//                     {
+//                         duration: 500,
+//                         onChange: canvas.renderAll.bind(canvas),
+//                         onComplete: function () {
+//                             canvas.discardActiveObject();
+//                             canvas.renderAll();
     
-                            // Re-enable moving after animation
-                            setTimeout(() => {
-                                isRepositioning = false;
+//                             // Re-enable moving after animation
+//                             setTimeout(() => {
+//                                 isRepositioning = false;
     
-                            }, 100);
-                        }
-                    }
-                );
-            }
+//                             }, 100);
+//                         }
+//                     }
+//                 );
+//             }
     
-            if (obj.className === 'qrImage') {
-                let qrProps = qrProperties;
-                // alert("QR Image was too close to the edges and moved")
-                obj.animate({ left: qrProps.left, top: qrProps.top },
-                    {
-                        duration: 500,
-                        onChange: canvas.renderAll.bind(canvas),
-                        onComplete: function () {
-                            canvas.discardActiveObject();
-                            canvas.renderAll();
+//             if (obj.className === 'qrImage') {
+//                 let qrProps = qrProperties;
+//                 // alert("QR Image was too close to the edges and moved")
+//                 obj.animate({ left: qrProps.left, top: qrProps.top },
+//                     {
+//                         duration: 500,
+//                         onChange: canvas.renderAll.bind(canvas),
+//                         onComplete: function () {
+//                             canvas.discardActiveObject();
+//                             canvas.renderAll();
     
-                            // Re-enable moving after animation
-                            setTimeout(() => {
-                                isRepositioning = false;
+//                             // Re-enable moving after animation
+//                             setTimeout(() => {
+//                                 isRepositioning = false;
     
-                            }, 100);
-                        }
-                    }
-                );
-            }
+//                             }, 100);
+//                         }
+//                     }
+//                 );
+//             }
     
-            if (obj.className === 'promotionImage') {
-                let imageProps = imageProperties;
-                // alert("Promotion was too close to the edges and moved")
-                obj.animate({ left: imageProps.left, top: imageProps.top },
-                    {
-                        duration: 500,
-                        onChange: canvas.renderAll.bind(canvas),
-                        onComplete: function () {
-                            canvas.discardActiveObject();
-                            canvas.renderAll();
+//             if (obj.className === 'promotionImage') {
+//                 let imageProps = imageProperties;
+//                 // alert("Promotion was too close to the edges and moved")
+//                 obj.animate({ left: imageProps.left, top: imageProps.top },
+//                     {
+//                         duration: 500,
+//                         onChange: canvas.renderAll.bind(canvas),
+//                         onComplete: function () {
+//                             canvas.discardActiveObject();
+//                             canvas.renderAll();
     
-                            // Re-enable moving after animation
-                            setTimeout(() => {
-                                isRepositioning = false;
+//                             // Re-enable moving after animation
+//                             setTimeout(() => {
+//                                 isRepositioning = false;
     
-                            }, 100);
-                        }
-                    }
-                );
-            }
+//                             }, 100);
+//                         }
+//                     }
+//                 );
+//             }
     
-            if (obj.className === 'addressText') {
-                let addressProps = addressProperties;
-                // alert("Address was text too close to the edges and moved")
-                obj.animate({ left: addressProps.left, top: addressProps.top },
-                    {
-                        duration: 500,
-                        onChange: canvas.renderAll.bind(canvas),
-                        onComplete: function () {
-                            canvas.discardActiveObject();
-                            canvas.renderAll();
+//             if (obj.className === 'addressText') {
+//                 let addressProps = addressProperties;
+//                 // alert("Address was text too close to the edges and moved")
+//                 obj.animate({ left: addressProps.left, top: addressProps.top },
+//                     {
+//                         duration: 500,
+//                         onChange: canvas.renderAll.bind(canvas),
+//                         onComplete: function () {
+//                             canvas.discardActiveObject();
+//                             canvas.renderAll();
     
-                            // Re-enable moving after animation
-                            setTimeout(() => {
-                                isRepositioning = false;
+//                             // Re-enable moving after animation
+//                             setTimeout(() => {
+//                                 isRepositioning = false;
     
-                            }, 100);
-                        }
-                    }
-                );
-            }
+//                             }, 100);
+//                         }
+//                     }
+//                 );
+//             }
     
-            // Re-render the canvas after making the position adjustments
-            canvas.renderAll();
-            isRepositioning = false; // Reset the flag after repositioning
+//             // Re-render the canvas after making the position adjustments
+//             canvas.renderAll();
+//             isRepositioning = false; // Reset the flag after repositioning
     
-            setTimeout(() => {
-                let alertMessage;
+//             setTimeout(() => {
+//                 let alertMessage;
     
-                if (obj.className == 'businessText') {
-                    alertMessage = 'Company text was too close to the edge and has been moved to the center.';
-                }
-                else if (obj.className == 'logo') {
-                    alertMessage = 'Logo was too close to the edge and has been moved.';
-                }
-                else if (obj.className == 'qrImage') {
-                    alertMessage = 'QR Image was too close to the edge and has been moved.';
-                }
-                else if (obj.className == 'promotionImage') {
-                    alertMessage = 'Promotion Image was too close to the edge and has been moved.';
-                }
-                else if (obj.className == 'addressText') {
-                    alertMessage = 'Address text was too close to the edge and has been moved.';
-                }
-                else {
-                    alertMessage = `${obj.className || 'Object'} was too close to the edge and has been moved to the center.`;
-                }
+//                 if (obj.className == 'businessText') {
+//                     alertMessage = 'Company text was too close to the edge and has been moved to the center.';
+//                 }
+//                 else if (obj.className == 'logo') {
+//                     alertMessage = 'Logo was too close to the edge and has been moved.';
+//                 }
+//                 else if (obj.className == 'qrImage') {
+//                     alertMessage = 'QR Image was too close to the edge and has been moved.';
+//                 }
+//                 else if (obj.className == 'promotionImage') {
+//                     alertMessage = 'Promotion Image was too close to the edge and has been moved.';
+//                 }
+//                 else if (obj.className == 'addressText') {
+//                     alertMessage = 'Address text was too close to the edge and has been moved.';
+//                 }
+//                 else {
+//                     alertMessage = `${obj.className || 'Object'} was too close to the edge and has been moved to the center.`;
+//                 }
     
-                showCustomAlert(alertMessage, false, 1500);
-            }, 100);
+//                 showCustomAlert(alertMessage, false, 1500);
+//             }, 100);
     
-        }
-    }
+//         }
+//     }
 
-    // Re-render the canvas
-    canvas.renderAll();
-});
+//     // Re-render the canvas
+//     canvas.renderAll();
+// });
 
 
 // canvas.on('object:moving', function (event) {
@@ -3249,104 +3249,106 @@ function screenshotFunction() {
 
 // ************************************************************************ Custom Dropdown **********************************************************************************
 
-document.addEventListener("DOMContentLoaded", function () {
-    const dropdownButton = document.getElementById('dropdownButton');
-    const dropdownMenu = document.getElementById('dropdownMenu');
-    const fontImageContainer = document.getElementById('fontImageContainer');
-    const dropdownArrow = document.querySelector('.dropdown-arrow');
+// document.addEventListener("DOMContentLoaded", function () {
+//     const dropdownButton = document.getElementById('dropdownButton');
+//     const dropdownMenu = document.getElementById('dropdownMenu');
+//     const fontImageContainer = document.getElementById('fontImageContainer');
+//     const dropdownArrow = document.querySelector('.dropdown-arrow');
 
-    const fontImages = {
-        "Nature Beauty": "./assets/images/fonts/Nature Beauty.png",
-        "Datacron": "./assets/images/fonts/Datacron.png",
-        "Fonarto": "./assets/images/fonts/Fonarto.png",
-        "Balloon": "./assets/images/fonts/Balloon.png",
-        "Edo": "./assets/images/fonts/Edo.png",
-        "Jumping Chick": "./assets/images/fonts/Jumping Chick.png",
-        "Boogie Boys": "./assets/images/fonts/Boogie Boys.png",
-        "Sunny Spells": "./assets/images/fonts/Sunny Spells.png",
-        "Merienda": "./assets/images/fonts/Merienda.png",
-        "Good Times": "./assets/images/fonts/Good Times.png",
-        "Scarytale": "./assets/images/fonts/Scarytale.png",
-        "Alro": "./assets/images/fonts/Alro.png",
-        "Blade rounded": "./assets/images/fonts/Blade rounded.png",
-        "Airstrike Academy": "./assets/images/fonts/Airstrike.png",
-        "Race Sport": "./assets/images/fonts/Race Sport.png",
-        "HalvettBlackCond": "./assets/images/fonts/HalvettBlackCond.png",
-        "AGRevueCyr-Roman": "./assets/images/fonts/AGRevueCyr-Roman.png",
-        "Aestera": "./assets/images/fonts/Aestera.png",
-        "Agraham": "./assets/images/fonts/Agraham.png",
-        "AL_Nevrada": "./assets/images/fonts/AL_Nevrada.png",
-        "BalapDemo": "./assets/images/fonts/BalapDemo.png",
-        "Bangkok": "./assets/images/fonts/Bangkok.png",
-        "Basmala": "./assets/images/fonts/Basmala.png",
-        "Battlesbridge Demo": "./assets/images/fonts/Battlesbridge Demo.png",
-        "Berdano": "./assets/images/fonts/Berdano.png",
-        "Catchland": "./assets/images/fonts/Catchland.png",
-        "Firlest": "./assets/images/fonts/Firlest.png",
-        "Rekalgera": "./assets/images/fonts/Rekalgera.png",
-        "Slugs Racer": "./assets/images/fonts/Slugs Racer.png",
-        "The Richland": "./assets/images/fonts/The Richland.png",
-    };
+//     const fontImages = {
+//         "Nature Beauty": "./assets/images/fonts/Nature Beauty.png",
+//         "Datacron": "./assets/images/fonts/Datacron.png",
+//         "Fonarto": "./assets/images/fonts/Fonarto.png",
+//         "Balloon": "./assets/images/fonts/Balloon.png",
+//         "Edo": "./assets/images/fonts/Edo.png",
+//         "Jumping Chick": "./assets/images/fonts/Jumping Chick.png",
+//         "Boogie Boys": "./assets/images/fonts/Boogie Boys.png",
+//         "Sunny Spells": "./assets/images/fonts/Sunny Spells.png",
+//         "Merienda": "./assets/images/fonts/Merienda.png",
+//         "Good Times": "./assets/images/fonts/Good Times.png",
+//         "Scarytale": "./assets/images/fonts/Scarytale.png",
+//         "Alro": "./assets/images/fonts/Alro.png",
+//         "Blade rounded": "./assets/images/fonts/Blade rounded.png",
+//         "Airstrike Academy": "./assets/images/fonts/Airstrike.png",
+//         "Race Sport": "./assets/images/fonts/Race Sport.png",
+//         "HalvettBlackCond": "./assets/images/fonts/HalvettBlackCond.png",
+//         "AGRevueCyr-Roman": "./assets/images/fonts/AGRevueCyr-Roman.png",
+//         "Aestera": "./assets/images/fonts/Aestera.png",
+//         "Agraham": "./assets/images/fonts/Agraham.png",
+//         "AL_Nevrada": "./assets/images/fonts/AL_Nevrada.png",
+//         "BalapDemo": "./assets/images/fonts/BalapDemo.png",
+//         "Bangkok": "./assets/images/fonts/Bangkok.png",
+//         "Basmala": "./assets/images/fonts/Basmala.png",
+//         "Battlesbridge Demo": "./assets/images/fonts/Battlesbridge Demo.png",
+//         "Berdano": "./assets/images/fonts/Berdano.png",
+//         "Catchland": "./assets/images/fonts/Catchland.png",
+//         "Firlest": "./assets/images/fonts/Firlest.png",
+//         "Rekalgera": "./assets/images/fonts/Rekalgera.png",
+//         "Slugs Racer": "./assets/images/fonts/Slugs Racer.png",
+//         "The Richland": "./assets/images/fonts/The Richland.png",
+//     };
 
-    // Toggle dropdown visibility
-    dropdownButton.addEventListener('click', function () {
-        const isOpen = dropdownMenu.style.display === 'block';
-        dropdownMenu.style.display = isOpen ? 'none' : 'block';
-    });
+//     // Toggle dropdown visibility
+//     dropdownButton.addEventListener('click', function () {
+//         const isOpen = dropdownMenu.style.display === 'block';
+//         dropdownMenu.style.display = isOpen ? 'none' : 'block';
+//     });
 
-    // Hover over dropdown options to show the image near the mouse
-    dropdownMenu.addEventListener('mouseover', function (event) {
-        if (event.target.classList.contains('dropdown-option')) {
-            const font = event.target.getAttribute('data-font');
-            showFontImage(font, event.clientX, event.clientY);
-        }
-    });
+//     // Hover over dropdown options to show the image near the mouse
+//     dropdownMenu.addEventListener('mouseover', function (event) {
+//         if (event.target.classList.contains('dropdown-option')) {
+//             const font = event.target.getAttribute('data-font');
+//             showFontImage(font, event.clientX, event.clientY);
+//         }
+//     });
 
-    // Hide the image when the mouse leaves the options
-    dropdownMenu.addEventListener('mouseout', function () {
-        hideFontImage();
-    });
+//     // Hide the image when the mouse leaves the options
+//     dropdownMenu.addEventListener('mouseout', function () {
+//         hideFontImage();
+//     });
 
-    // Select a font when an option is clicked
-    dropdownMenu.addEventListener('click', function (event) {
-        if (event.target.classList.contains('dropdown-option')) {
-            const selectedFont = event.target.getAttribute('data-font');
-            const selectedFontPath = event.target.getAttribute('data-font-path');
-            const selectedFontNo = event.target.getAttribute('data-font-no');
-            dropdownButton.innerHTML = `${selectedFont} <i class="fa-solid fa-chevron-down"></i>`;
-            dropdownButton.setAttribute('font-path', selectedFontPath) // Update button text with selected font
-            dropdownMenu.style.display = 'none'; // Close the dropdown after selection
-            // Reset background color of all options to transparent
-            const allOptions = dropdownMenu.querySelectorAll('.dropdown-option');
-            allOptions.forEach(option => {
-                option.style.backgroundColor = ''; // Reset to default background (transparent or white)
-            });
+//     // Select a font when an option is clicked
+//     dropdownMenu.addEventListener('click', function (event) {
+//         if (event.target.classList.contains('dropdown-option')) {
+//             const selectedFont = event.target.getAttribute('data-font');
+//             const selectedFontPath = event.target.getAttribute('data-font-path');
+//             const selectedFontNo = event.target.getAttribute('data-font-no');
+//             dropdownButton.innerHTML = `${selectedFont} <i class="fa-solid fa-chevron-down"></i>`;
+//             dropdownButton.setAttribute('font-path', selectedFontPath) // Update button text with selected font
+//             dropdownMenu.style.display = 'none'; // Close the dropdown after selection
+//             // Reset background color of all options to transparent
+//             const allOptions = dropdownMenu.querySelectorAll('.dropdown-option');
+//             allOptions.forEach(option => {
+//                 option.style.backgroundColor = ''; // Reset to default background (transparent or white)
+//             });
 
-            // Set background color of the selected option to #f1f1f1
-            event.target.style.backgroundColor = '#f1f1f1';
-            updateFontFamilyCustom(selectedFontPath, selectedFontNo);
-            hideFontImage(); // Hide the image after selection
-        }
-    });
+//             // Set background color of the selected option to #f1f1f1
+//             event.target.style.backgroundColor = '#f1f1f1';
+//             updateFontFamilyCustom(selectedFontPath, selectedFontNo);
+//             hideFontImage(); // Hide the image after selection
+//         }
+//     });
 
-    // Show font image near the mouse cursor
-    function showFontImage(font, mouseX, mouseY) {
-        const img = document.createElement('img');
-        img.src = fontImages[font];
-        fontImageContainer.innerHTML = ''; // Clear previous image
-        fontImageContainer.appendChild(img);
+//     // Show font image near the mouse cursor
+//     function showFontImage(font, mouseX, mouseY) {
+//         const img = document.createElement('img');
+//         img.src = fontImages[font];
+//         fontImageContainer.innerHTML = ''; // Clear previous image
+//         fontImageContainer.appendChild(img);
 
-        // Show the image and position it near the mouse
-        fontImageContainer.style.display = 'block';
-        fontImageContainer.style.left = `${mouseX + 10}px`; // Position slightly to the right of the cursor
-        fontImageContainer.style.top = `${mouseY + 10}px`; // Position slightly below the cursor
-    }
+//         // Show the image and position it near the mouse
+//         fontImageContainer.style.display = 'block';
+//         fontImageContainer.style.left = `${mouseX + 10}px`; // Position slightly to the right of the cursor
+//         fontImageContainer.style.top = `${mouseY + 10}px`; // Position slightly below the cursor
+//     }
 
-    // Hide font image
-    function hideFontImage() {
-        fontImageContainer.style.display = 'none';
-    }
-});
+//     // Hide font image
+//     function hideFontImage() {
+//         fontImageContainer.style.display = 'none';
+//     }
+//     // Initialize custom text when the page loads
+// // addCustomText('Your Custom Text', '#000000ff', 16);
+// });
 
 // ************************************************************************************** End of Custom dropdown *****************************************************************************
 
@@ -3628,33 +3630,72 @@ fontSizeInputCustomText.addEventListener('input', function () {
 // ********************************************** Custom Text Implementation **********************************************
 
 // First, add the custom text to template items function
-function addCustomText(textContent, color, baseFontSize = 16) {
-    // Check if a text object with class 'customTextText' already exists
-    const existingText = canvas.getObjects().find(obj => obj.className === 'customTextText');
+// function addCustomText(textContent, color, baseFontSize = 16) {
+//     // Check if a text object with class 'customTextText' already exists
+//     const existingText = canvas.getObjects().find(obj => obj.className === 'customTextText');
 
-    // Get canvas width and height
+//     // Get canvas width and height
+//     const canvasWidth = canvas.getWidth();
+//     const canvasHeight = canvas.getHeight();
+
+//     // Get window width for responsive design
+//     const windowWidth = window.innerWidth;
+//     const windowHeight = window.innerHeight;
+
+//     // Initialize fontSizeValue and position values
+//     let fontSizeValue = baseFontSize;
+//     let topPercentage = 0.1;  // Default 10% from the top of the canvas
+//     let leftPercentage = 0.1; // Default 10% from the left of the canvas
+
+//     // Set positioning for custom text (between company name and address)
+//     fontSizeValue = baseFontSize * 0.25;
+//     topPercentage = 1.5; // Position between company name and address
+//     leftPercentage = 0.68;
+
+//     // Calculate top and left position based on percentage of canvas dimensions
+//     const top = canvasHeight * topPercentage;
+//     const left = canvasWidth * leftPercentage;
+
+//     // Create the text object with calculated font size and positions
+//     const text = new fabric.Text(textContent, {
+//         left: left,
+//         top: top,
+//         fill: color,
+//         fontSize: fontSizeValue,
+//         fontFamily: 'Arial',
+//         className: 'customTextText',
+//     });
+
+//     if (existingText) {
+//         existingText.set({
+//             text: textContent,
+//             fill: color,
+//         });
+//         canvas.renderAll();
+//     } else {
+//         canvas.add(text);
+//         canvas.renderAll();
+//     }
+
+//     // Store properties for boundary checking
+//     customTextProperties = {
+//         top: text.top,
+//         left: text.left
+//     };
+// }
+
+function addCustomText(textContent, color, baseFontSize = 16) {
+    const existingText = canvas.getObjects().find(obj => obj.className === 'customTextText');
     const canvasWidth = canvas.getWidth();
     const canvasHeight = canvas.getHeight();
-
-    // Get window width for responsive design
-    const windowWidth = window.innerWidth;
-    const windowHeight = window.innerHeight;
-
-    // Initialize fontSizeValue and position values
-    let fontSizeValue = baseFontSize;
-    let topPercentage = 0.1;  // Default 10% from the top of the canvas
-    let leftPercentage = 0.1; // Default 10% from the left of the canvas
-
-    // Set positioning for custom text (between company name and address)
-    fontSizeValue = baseFontSize * 0.25;
-    topPercentage = 1.5; // Position between company name and address
-    leftPercentage = 0.68;
-
-    // Calculate top and left position based on percentage of canvas dimensions
+    
+    let fontSizeValue = baseFontSize * 0.25;
+    let topPercentage = 1.5; // Between company name (2) and address (bottom)
+    let leftPercentage = 0.68;
+    
     const top = canvasHeight * topPercentage;
     const left = canvasWidth * leftPercentage;
-
-    // Create the text object with calculated font size and positions
+    
     const text = new fabric.Text(textContent, {
         left: left,
         top: top,
@@ -3663,7 +3704,7 @@ function addCustomText(textContent, color, baseFontSize = 16) {
         fontFamily: 'Arial',
         className: 'customTextText',
     });
-
+    
     if (existingText) {
         existingText.set({
             text: textContent,
@@ -3674,13 +3715,13 @@ function addCustomText(textContent, color, baseFontSize = 16) {
         canvas.add(text);
         canvas.renderAll();
     }
-
-    // Store properties for boundary checking
+    
     customTextProperties = {
         top: text.top,
         left: text.left
     };
 }
+
 
 // Add custom text properties variable at the top with other properties
 let customTextProperties;
@@ -3850,17 +3891,321 @@ function updateFontSizeCustomText(fontSize) {
 
 // ********************************************** Event Listeners Setup **********************************************
 
-// Add event listeners after DOM is loaded
-document.addEventListener('DOMContentLoaded', function() {
-    // Create custom text area if it doesn't exist
-    const customTextArea = document.getElementById('customTextArea');
-    if (!customTextArea) {
-        console.error('Custom text area with ID "customTextArea" not found. Please add it to your HTML.');
-        return;
+// // Add event listeners after DOM is loaded
+// document.addEventListener('DOMContentLoaded', function() {
+//     // Create custom text area if it doesn't exist
+//     const customTextArea = document.getElementById('customTextArea');
+//     if (!customTextArea) {
+//         console.error('Custom text area with ID "customTextArea" not found. Please add it to your HTML.');
+//         return;
+//     }
+
+//     // Listen for input changes in the custom text area
+//     customTextArea.addEventListener('input', updateCustomTextContent);
+
+//     // Font family change listener
+//     const customTextFontFamily = document.getElementById('customTextFont-family1');
+//     if (customTextFontFamily) {
+//         customTextFontFamily.addEventListener('change', updateFontFamilyCustomText);
+//     }
+
+//     // Font style change listener
+//     const customTextFontStyle = document.getElementById('customTextfont-style1');
+//     if (customTextFontStyle) {
+//         customTextFontStyle.addEventListener('change', updateFontStyleCustomText);
+//     }
+
+//     // Color picker listener
+//     const customTextColorPicker = document.getElementById('customText-color-picker1');
+//     if (customTextColorPicker) {
+//         customTextColorPicker.addEventListener('input', function() {
+//             const selectedColor = customTextColorPicker.value;
+//             updateTextColorCustomText(selectedColor);
+//         });
+//     }
+
+//     // Font size input listener
+//     const customTextFontSizeInput = document.getElementById('customTextnumberInput1');
+//     if (customTextFontSizeInput) {
+//         customTextFontSizeInput.addEventListener('input', function() {
+//             const newFontSize = parseInt(customTextFontSizeInput.value, 10);
+//             updateFontSizeCustomText(newFontSize);
+//         });
+//     }
+
+//     // // Alignment icons listeners
+//     // const customTextAlignmentIcons = document.querySelectorAll('.customTextalignment1 .alignment-icon');
+//     // customTextAlignmentIcons.forEach(icon => {
+//     //     icon.addEventListener('click', function() {
+//     //         customTextAlignmentIcons.forEach(item => item.classList.remove('selected'));
+//     //         this.classList.add('selected');
+
+//     //         if (this.id === 'left-align') {
+//     //             updateTextAlignmentCustomText('left');
+//     //         } else if (this.id === 'center-align') {
+//     //             updateTextAlignmentCustomText('center');
+//     //         } else if (this.id === 'right-align') {
+//     //             updateTextAlignmentCustomText('right');
+//     //         } else if (this.id === 'tidyup-align') {
+//     //             updateTextAlignmentCustomText('justify');
+//     //         }
+//     //     });
+//     // });
+//     // Alignment icons listeners for custom text
+// const customTextAlignmentIcons = document.querySelectorAll('.customTextalignment1 .alignment-icon');
+// customTextAlignmentIcons.forEach(icon => {
+//     icon.addEventListener('click', function() {
+//         customTextAlignmentIcons.forEach(item => item.classList.remove('selected'));
+//         this.classList.add('selected');
+
+//         if (this.id === 'customText-left-align') {
+//             updateTextAlignmentCustomText('left');
+//         } else if (this.id === 'customText-center-align') {
+//             updateTextAlignmentCustomText('center');
+//         } else if (this.id === 'customText-right-align') {
+//             updateTextAlignmentCustomText('right');
+//         } else if (this.id === 'customText-tidyup-align') {
+//             updateTextAlignmentCustomText('justify');
+//         }
+//     });
+// });
+
+//     // Initialize custom text when the page loads
+//     updateCustomTextContent();
+// });
+
+// ********************************************** Update Object Movement Constraints **********************************************
+
+// Add custom text to the object movement constraint system
+// Update the existing canvas.on('object:modified') function to include custom text handling
+
+// Add this to your existing object:modified event handler:
+// function handleCustomTextConstraints(obj) {
+//     if (obj.className === 'customTextText') {
+//         let customTextProps = customTextProperties;
+//         obj.animate({ left: customTextProps.left, top: customTextProps.top }, {
+//             duration: 500,
+//             onChange: canvas.renderAll.bind(canvas),
+//             onComplete: function () {
+//                 canvas.discardActiveObject();
+//                 canvas.renderAll();
+//                 setTimeout(() => {
+//                     isRepositioning = false;
+//                 }, 100);
+//             }
+//         });
+//     }
+// }
+
+
+
+canvas.on('object:modified', function (event) {
+    const obj = event.target;
+
+    // Check if the angle has changed (indicating rotation)
+    if (obj.angle !== previousAngle) {
+        obj.setCoords();
+        previousAngle = obj.angle;
+
+        // Update properties for all object types
+        if (obj.className == 'businessText') {
+            textProperties = { top: obj.top, left: obj.left };
+        }
+        else if (obj.className == 'logo') {
+            logoProperties = { top: obj.top, left: obj.left };
+        }
+        else if (obj.className == 'qrImage') {
+            qrProperties = { top: obj.top, left: obj.left };
+        }
+        else if (obj.className == 'promotionImage') {
+            imageProperties = { top: obj.top, left: obj.left };
+        }
+        else if (obj.className == 'addressText') {
+            addressProperties = { top: obj.top, left: obj.left };
+        }
+        else if (obj.className == 'customTextText') {
+            customTextProperties = { top: obj.top, left: obj.left };
+        }
+    }
+    else {
+        if (isRepositioning) return;
+        
+        const obj = event.target;
+        obj.setCoords();
+        const canvasWidth = canvas.width;
+        const canvasHeight = canvas.height;
+        
+        const boundingRect = obj.getBoundingRect();
+        const left = boundingRect.left;
+        const top = boundingRect.top;
+        const right = left + boundingRect.width;
+        const bottom = top + boundingRect.height;
+        
+        const isOutOfBounds = (left < 0 || right > canvasWidth || top < 0 || bottom > canvasHeight);
+        
+        if (isOutOfBounds) {
+            isRepositioning = true;
+            
+            // Handle custom text case
+            if (obj.className === 'customTextText') {
+                let customTextProps = customTextProperties;
+                obj.animate({ left: customTextProps.left, top: customTextProps.top }, {
+                    duration: 500,
+                    onChange: canvas.renderAll.bind(canvas),
+                    onComplete: function () {
+                        canvas.discardActiveObject();
+                        canvas.renderAll();
+                        setTimeout(() => {
+                            isRepositioning = false;
+                        }, 100);
+                    }
+                });
+                
+                setTimeout(() => {
+                    showCustomAlert('Custom text was too close to the edge and has been moved.', false, 1500);
+                }, 100);
+            }
+            
+            // ... rest of your existing object handling code ...
+        }
+    }
+    
+    canvas.renderAll();
+});
+
+
+
+
+
+
+
+// Add this case in your existing object:modified event handler
+
+if (obj.className === 'customTextText') {
+    let customTextProps = customTextProperties;
+    obj.animate({ left: customTextProps.left, top: customTextProps.top }, {
+        duration: 500,
+        onChange: canvas.renderAll.bind(canvas),
+        onComplete: function () {
+            canvas.discardActiveObject();
+            canvas.renderAll();
+            setTimeout(() => {
+                isRepositioning = false;
+            }, 100);
+        }
+    });
+    
+    setTimeout(() => {
+        showCustomAlert('Custom text was too close to the edge and has been moved.', false, 1500);
+    }, 100);
+}
+// Make sure to call addCustomText in your template initialization
+// Replace your existing addTemplateItems call with:
+// addTemplateItemsWithCustomText(1); // or whatever template number you want to start with
+
+
+
+
+document.addEventListener('DOMContentLoaded', function () {
+    const dropdownButton = document.getElementById('dropdownButton');
+    const dropdownMenu = document.getElementById('dropdownMenu');
+    const fontImageContainer = document.getElementById('fontImageContainer');
+
+    const fontImages = {
+        "Nature Beauty": "./assets/images/fonts/Nature Beauty.png",
+        "Datacron": "./assets/images/fonts/Datacron.png",
+        "Fonarto": "./assets/images/fonts/Fonarto.png",
+        "Balloon": "./assets/images/fonts/Balloon.png",
+        "Edo": "./assets/images/fonts/Edo.png",
+        "Jumping Chick": "./assets/images/fonts/Jumping Chick.png",
+        "Boogie Boys": "./assets/images/fonts/Boogie Boys.png",
+        "Sunny Spells": "./assets/images/fonts/Sunny Spells.png",
+        "Merienda": "./assets/images/fonts/Merienda.png",
+        "Good Times": "./assets/images/fonts/Good Times.png",
+        "Scarytale": "./assets/images/fonts/Scarytale.png",
+        "Alro": "./assets/images/fonts/Alro.png",
+        "Blade rounded": "./assets/images/fonts/Blade rounded.png",
+        "Airstrike Academy": "./assets/images/fonts/Airstrike.png",
+        "Race Sport": "./assets/images/fonts/Race Sport.png",
+        "HalvettBlackCond": "./assets/images/fonts/HalvettBlackCond.png",
+        "AGRevueCyr-Roman": "./assets/images/fonts/AGRevueCyr-Roman.png",
+        "Aestera": "./assets/images/fonts/Aestera.png",
+        "Agraham": "./assets/images/fonts/Agraham.png",
+        "AL_Nevrada": "./assets/images/fonts/AL_Nevrada.png",
+        "BalapDemo": "./assets/images/fonts/BalapDemo.png",
+        "Bangkok": "./assets/images/fonts/Bangkok.png",
+        "Basmala": "./assets/images/fonts/Basmala.png",
+        "Battlesbridge Demo": "./assets/images/fonts/Battlesbridge Demo.png",
+        "Berdano": "./assets/images/fonts/Berdano.png",
+        "Catchland": "./assets/images/fonts/Catchland.png",
+        "Firlest": "./assets/images/fonts/Firlest.png",
+        "Rekalgera": "./assets/images/fonts/Rekalgera.png",
+        "Slugs Racer": "./assets/images/fonts/Slugs Racer.png",
+        "The Richland": "./assets/images/fonts/The Richland.png",
+    };
+
+    // Toggle dropdown visibility
+    if (dropdownButton) {
+        dropdownButton.addEventListener('click', function () {
+            const isOpen = dropdownMenu.style.display === 'block';
+            dropdownMenu.style.display = isOpen ? 'none' : 'block';
+        });
     }
 
+    // Hover and click handlers for dropdown
+    if (dropdownMenu) {
+        dropdownMenu.addEventListener('mouseover', function (event) {
+            if (event.target.classList.contains('dropdown-option')) {
+                const font = event.target.getAttribute('data-font');
+                showFontImage(font, event.clientX, event.clientY);
+            }
+        });
+
+        dropdownMenu.addEventListener('mouseout', function () {
+            hideFontImage();
+        });
+
+        dropdownMenu.addEventListener('click', function (event) {
+            if (event.target.classList.contains('dropdown-option')) {
+                const selectedFont = event.target.getAttribute('data-font');
+                const selectedFontPath = event.target.getAttribute('data-font-path');
+                const selectedFontNo = event.target.getAttribute('data-font-no');
+                dropdownButton.innerHTML = `${selectedFont} <i class="fa-solid fa-chevron-down"></i>`;
+                dropdownMenu.style.display = 'none';
+                
+                const allOptions = dropdownMenu.querySelectorAll('.dropdown-option');
+                allOptions.forEach(option => {
+                    option.style.backgroundColor = '';
+                });
+                event.target.style.backgroundColor = '#f1f1f1';
+                
+                updateFontFamilyCustom(selectedFontPath, selectedFontNo);
+                hideFontImage();
+            }
+        });
+    }
+
+    function showFontImage(font, mouseX, mouseY) {
+        const img = document.createElement('img');
+        img.src = fontImages[font];
+        fontImageContainer.innerHTML = '';
+        fontImageContainer.appendChild(img);
+        fontImageContainer.style.display = 'block';
+        fontImageContainer.style.left = `${mouseX + 10}px`;
+        fontImageContainer.style.top = `${mouseY + 10}px`;
+    }
+
+    function hideFontImage() {
+        fontImageContainer.style.display = 'none';
+    }
+
+    // ============ CUSTOM TEXT SETUP ============
+    
     // Listen for input changes in the custom text area
-    customTextArea.addEventListener('input', updateCustomTextContent);
+    const customTextArea = document.getElementById('customTextArea');
+    if (customTextArea) {
+        customTextArea.addEventListener('input', updateCustomTextContent);
+    }
 
     // Font family change listener
     const customTextFontFamily = document.getElementById('customTextFont-family1');
@@ -3892,78 +4237,30 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    // Alignment icons listeners
+    // Alignment icons listeners for custom text
     const customTextAlignmentIcons = document.querySelectorAll('.customTextalignment1 .alignment-icon');
     customTextAlignmentIcons.forEach(icon => {
         icon.addEventListener('click', function() {
             customTextAlignmentIcons.forEach(item => item.classList.remove('selected'));
             this.classList.add('selected');
 
-            if (this.id === 'left-align') {
+            if (this.id === 'customText-left-align') {
                 updateTextAlignmentCustomText('left');
-            } else if (this.id === 'center-align') {
+            } else if (this.id === 'customText-center-align') {
                 updateTextAlignmentCustomText('center');
-            } else if (this.id === 'right-align') {
+            } else if (this.id === 'customText-right-align') {
                 updateTextAlignmentCustomText('right');
-            } else if (this.id === 'tidyup-align') {
+            } else if (this.id === 'customText-tidyup-align') {
                 updateTextAlignmentCustomText('justify');
             }
         });
     });
 
-    // Initialize custom text when the page loads
-    updateCustomTextContent();
+    // ============ INITIALIZE CUSTOM TEXT - THIS MUST BE LAST ============
+    console.log('Initializing custom text...');
+    addCustomText('Your Custom Text', '#000000ff', 16);
+    console.log('Custom text initialized');
 });
-
-// ********************************************** Update Object Movement Constraints **********************************************
-
-// Add custom text to the object movement constraint system
-// Update the existing canvas.on('object:modified') function to include custom text handling
-
-// Add this to your existing object:modified event handler:
-// function handleCustomTextConstraints(obj) {
-//     if (obj.className === 'customTextText') {
-//         let customTextProps = customTextProperties;
-//         obj.animate({ left: customTextProps.left, top: customTextProps.top }, {
-//             duration: 500,
-//             onChange: canvas.renderAll.bind(canvas),
-//             onComplete: function () {
-//                 canvas.discardActiveObject();
-//                 canvas.renderAll();
-//                 setTimeout(() => {
-//                     isRepositioning = false;
-//                 }, 100);
-//             }
-//         });
-//     }
-// }
-// Add this case in your existing object:modified event handler
-if (obj.className === 'customTextText') {
-    let customTextProps = customTextProperties;
-    obj.animate({ left: customTextProps.left, top: customTextProps.top }, {
-        duration: 500,
-        onChange: canvas.renderAll.bind(canvas),
-        onComplete: function () {
-            canvas.discardActiveObject();
-            canvas.renderAll();
-            setTimeout(() => {
-                isRepositioning = false;
-            }, 100);
-        }
-    });
-    
-    setTimeout(() => {
-        showCustomAlert('Custom text was too close to the edge and has been moved.', false, 1500);
-    }, 100);
-}
-// Make sure to call addCustomText in your template initialization
-// Replace your existing addTemplateItems call with:
-// addTemplateItemsWithCustomText(1); // or whatever template number you want to start with
-
-
-
-
-
 
 
 

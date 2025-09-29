@@ -45,16 +45,16 @@
                 </div>
             <ul class="nav-links">
                 <!-- <li><a href="https://www.popularwater.in/">Home</a></li> -->
-                <li><button id="exportSVG">Export SVG</button></li>
+                <!-- <li><button id="exportSVG">Export SVG</button></li>
                 <li><button id="exportPDF" style="display: none;">Export PDF</button></li>
-                <li><button id="exportPNG" style="display: none;">Export PNG</button></li>
+                <li><button id="exportPNG" style="display: none;">Export PNG</button></li> -->
                 <!-- <li><button id="uploadOwnDesign">Upload Own Design</button></li>
                 <li><button id="export3dModel">View in 3D Model</button></li> -->
-                    <li><a href="./main.html"><button id="apply">Apply</button></a></li>
+                    <li><a href="./main.html"><button id="apply" class="apply-btn">Apply</button></a></li>
             </ul>
-            <div class="hamburger" id="hamburger">
+            <!-- <div class="hamburger" id="hamburger">
                 &#9776;
-            </div>
+            </div> -->
         </nav>
 
         <!-- ************************* Main Section ************************* -->
@@ -390,9 +390,9 @@
                                     <img src="./assets/images/right.png" alt="righticon" title="righticon"
                                         loading="eager" width="5%" height="auto" class="alignment-icon"
                                         id="right-align">
-                                    <img src="./assets/images/tidyup.png" alt="tidyupicon" title="tidyupicon"
+                                    <!-- <img src="./assets/images/tidyup.png" alt="tidyupicon" title="tidyupicon"
                                         loading="eager" width="5%" height="auto" class="alignment-icon hidden-img"
-                                        id="tidyup-align">
+                                        id="tidyup-align"> -->
                                 </div>
 
 
@@ -507,7 +507,7 @@
 
                             <div class="customTextalignment-container" style="display: flex; align-items: center; ">
                                 <!-- Alignment Icons -->
-                                <div class="customTextalignment1" style="display: flex; align-items: center;">
+                                <!-- <div class="customTextalignment1" style="display: flex; align-items: center;">
                                     <img src="./assets/images/left.png" alt="lefticon" title="lefticon" loading="eager"
                                         width="5%" height="auto" class="alignment-icon" id="left-align">
                                     <img src="./assets/images/center.png" alt="centericon" title="centericon"
@@ -519,8 +519,20 @@
                                     <img src="./assets/images/tidyup.png" alt="tidyupicon" title="tidyupicon"
                                         loading="eager" width="5%" height="auto" class="alignment-icon hidden-img"
                                         id="tidyup-align">
-                                </div>
-
+                                </div> -->
+                                <div class="customTextalignment1" style="display: flex; align-items: center; ">
+    <img src="./assets/images/left.png" alt="lefticon" title="lefticon" loading="eager"
+        width="5%" height="auto" class="alignment-icon" id="customText-left-align">
+    <img src="./assets/images/center.png" alt="centericon" title="centericon"
+        loading="eager" width="5%" height="auto" class="alignment-icon"
+        id="customText-center-align">
+    <img src="./assets/images/right.png" alt="righticon" title="righticon"
+        loading="eager" width="5%" height="auto" class="alignment-icon"
+        id="customText-right-align">
+    <img src="./assets/images/tidyup.png" alt="tidyupicon" title="tidyupicon"
+        loading="eager" width="5%" height="auto" class="alignment-icon hidden-img"
+        id="customText-tidyup-align">
+</div>
                                 <!-- Color Picker -->
                                 <input type="color" id="customText-color-picker1" name="color" value="#83D086"
                                     style="margin-left: 10px;">
@@ -531,15 +543,15 @@
                     </div>
 
 
-                    <div class="yesno">
-                        <span>Do you want to upload a promotion image?</span>
+                    <!-- <div class="yesno">
+                        <span>Do you want to upload image?</span>
                         <div class="radio-buttons">
                             <label class="containerLabel"><input type="radio" name="upload" value="yes"><span>
                                     Yes</span></label>
                             <label class="containerLabel"><input type="radio" name="upload" value="no"><span>
                                     No</span></label>
                         </div>
-                    </div>
+                    </div> -->
 
                     <div class="upload2" id="upload2" role="region" aria-labelledby="uploadHeader2">
                         <div class="upload-header2" id="uploadHeader2" tabindex="0" role="button" aria-expanded="false"
@@ -559,7 +571,7 @@
                         </div>
                     </div>
 
-                    <div class="yesno" style="margin-top: 5%;">
+                    <!-- <div class="yesno" style="margin-top: 5%;">
                         <span>Do you want to upload a QR image?</span>
                         <div class="radio-buttons">
                             <label class="containerLabel"><input type="radio" name="uploadQR" value="yes"><span>
@@ -567,7 +579,7 @@
                             <label class="containerLabel"><input type="radio" name="uploadQR" value="no"><span>
                                     No</span></label>
                         </div>
-                    </div>
+                    </div> -->
 
                     <div class="upload3" id="upload3" role="region" aria-labelledby="uploadHeader3"
                         style="display: none;">
@@ -784,7 +796,8 @@
     <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
 
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-
+    <script src="./new.js"></script>
+     <script src="./assets/js/image.js"></script>
     <script src="./assets/js/script.js"></script>
     <script src="./assets/js/script2.js"></script>
 

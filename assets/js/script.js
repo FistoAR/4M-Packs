@@ -25,7 +25,7 @@ function toggleDropdown() {
 
     // Toggle the display of the dropdown content
     if (dropdown.style.display === 'none' || dropdown.style.display === '') {
-        dropdown.style.display = 'block';  // Show dropdown
+        dropdown.style.display = 'flex';  // Show dropdown
         upArrow.src = './assets/images/uparrow.png';  // Change to down arrow
         upArrow.alt = 'downarrow';  // Optional: Update alt text
         upArrow.title = 'downarrow';  // Optional: Update title text
@@ -824,3 +824,10 @@ document.addEventListener("DOMContentLoaded", function () {
 //   });
 
 /************************************************************************** Fabric js code ************************************************************************************/
+
+
+
+function toggleCustomTextDropdown() {
+    const customTextSection = document.getElementById('customText1');
+    customTextSection.classList.toggle('active-customText');
+}
