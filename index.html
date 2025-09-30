@@ -50,6 +50,7 @@
                 <li><button id="exportPNG" style="display: none;">Export PNG</button></li> -->
                 <!-- <li><button id="uploadOwnDesign">Upload Own Design</button></li>
                 <li><button id="export3dModel">View in 3D Model</button></li> -->
+                    <li><a href="./main.html"><button id="" class="apply-btn">Back</button></a></li>
                     <li><a href="./main.html"><button id="apply" class="apply-btn">Apply</button></a></li>
             </ul>
             <!-- <div class="hamburger" id="hamburger">
@@ -71,7 +72,19 @@
                                 width="5%" height="auto" class="uparrow" id="uparrow">
                         </div>
                         <div class="dropdown-content1" style="display: none;">
-                            <img src="./assets/images/images/1.50ml hinged container.png" alt="template1" title="template1"
+                            <img src="./50-ml/50ml-G.png" alt="template1" title="template1"
+                                loading="eager" width="5%" height="auto" class="template-image selected" id="template1"
+                                template-no=1 tap-color="#Ed3237">
+
+                            <img src="./50-ml/50ml-R.png" alt="template2" title="template2"
+                                loading="eager" width="5%" height="auto" class="template-image" id="template2"
+                                template-no=2 tap-color="#D1A04B">
+
+                            <img src="./50-ml/50ml-Y.png" alt="template3" title="template3"
+                                loading="eager" width="5%" height="auto" class="template-image" id="template3"
+                                template-no=3 tap-color="#E02987">
+
+                            <!-- <img src="./assets/images/images/1.50ml hinged container.png" alt="template1" title="template1"
                                 loading="eager" width="5%" height="auto" class="template-image selected" id="template1"
                                 template-no=1 tap-color="#Ed3237">
 
@@ -93,7 +106,7 @@
 
                             <img src="./assets/images/images/template-3.png" alt="template6" title="template6"
                                 loading="eager" width="5%" height="auto" class="template-image" id="template6"
-                                template-no=6 tap-color="#36C0CC">
+                                template-no=6 tap-color="#36C0CC"> -->
 
                             <!-- <img src="./assets/images/images/template-4.webp" alt="template7" title="template7"
                                 loading="eager" width="5%" height="auto" class="template-image" id="template7"
@@ -223,7 +236,7 @@
                             <input type="file" id="fileInput" style="display:none" accept=".jpg, .jpeg, .png, .pdf"
                                 aria-label="Choose logo file" tabindex="0" />
                             <div role="button" aria-label="Click to upload logo" tabindex="0" id="uploadArea">
-                                <img src="./assets/images/uploadarrow.png" alt="Upload logo" title="Upload logo"
+                                <img src="./assets/images/uploadarrow.svg" alt="Upload logo" title="Upload logo"
                                     loading="eager" width="5%" height="auto" id="uploadArrow" />
                                 <h3 id="uploadText">Choose a file or drag & drop it here</h3>
                                 <h4>JPEG, PNG, PDF formats, up to 10MB</h4>
@@ -240,11 +253,17 @@
                         <div class="namesec1">
                             <textarea name="text" id="textArea" placeholder="Your Company Name"></textarea>
 
-                            <div class="dropdown">
+                            <div class="dropdown w-[100%] flex " style="justify-content: space-between;">
                                 <div id="dropdownButton" class="dropdown-button">
                                     Select Font <span class="dropdown-arrow"><i
                                             class="fa-solid fa-chevron-down"></i></span>
                                 </div>
+                                 <div class="fontSizeDiv">
+                                <!-- <p>Font size: </p> -->
+                                <input type="number" id="numberInput1" value="16"
+                                     >
+                            </div>
+                        
                                 <div id="dropdownMenu" class="dropdown-menu">
                                     <div class="dropdown-option" data-font="Nature Beauty"
                                         data-font-path="./assets/fonts/NatureBeauty.ttf" data-font-no="1">Nature Beauty
@@ -341,6 +360,7 @@
                                     </div>
                                 </div>
                             </div>
+                           
 
                             <div id="fontImageContainer" class="image-container"></div>
 
@@ -373,22 +393,24 @@
                                 </select> -->
                                 <!-- <p >Font Size: </p> -->
                             </div>
-                            <div class="fontSizeDiv">
-                                <p>Font size: </p>
-                                <input type="number" id="numberInput1" value="16"
-                                    style="margin-left: 10px; ">
+                            
+  
+                            <div class="alignment-container" style="display: flex; width: 100%; justify-content: space-between;">
+                                  <div class="flex row w-[25%] ">
+                                <button class="font-bold w-[50%]"><img src="./assets/images/images/icons/bold-icon.svg"/></button>
+                                <button class="font-bold w-[50%]"><img src="./assets/images/images/icons/italic-icon.svg"/></button>
+                                <button class="font-bold w-[50%]"><img src="./assets/images/images/icons/underline-icon.svg"/></button>
                             </div>
-
-                            <div class="alignment-container" style="display: flex; align-items: center;">
                                 <!-- Alignment Icons -->
-                                <div class="alignment1" style="display: flex; align-items: center;">
-                                    <img src="./assets/images/left.png" alt="lefticon" title="lefticon" loading="eager"
-                                        width="5%" height="auto" class="alignment-icon" id="left-align">
-                                    <img src="./assets/images/center.png" alt="centericon" title="centericon"
-                                        loading="eager" width="5%" height="auto" class="alignment-icon"
+                                <div class="alignment1" style="display: flex; align-items: center; ">
+                                    <h4>Position</h4>
+                                    <img src="./assets/images/images/icons/left-icon.svg" alt="lefticon" title="lefticon" loading="eager"
+                                        width="100%" height="auto" class="alignment-icon " id="left-align" >
+                                    <img src="./assets/images/images/icons/center-icon.svg" alt="centericon" title="centericon"
+                                        loading="eager" width="100%" height="auto" class="alignment-icon"
                                         id="center-align">
-                                    <img src="./assets/images/right.png" alt="righticon" title="righticon"
-                                        loading="eager" width="5%" height="auto" class="alignment-icon"
+                                    <img src="./assets/images/images/icons/right-icon.svg" alt="righticon" title="righticon"
+                                        loading="eager" width="100%" height="auto" class="alignment-icon"
                                         id="right-align">
                                     <!-- <img src="./assets/images/tidyup.png" alt="tidyupicon" title="tidyupicon"
                                         loading="eager" width="5%" height="auto" class="alignment-icon hidden-img"
@@ -397,8 +419,23 @@
 
 
                                 <!-- Color Picker -->
+                                 <!-- <div class="flex w-[30%]">
+                                     <img src="./assets/images/color-picker-img.svg" alt="color-circle" class="w-15 " style="margin-left: 15px; margin-top: 10px;"/>
                                 <input type="color" id="color-picker1" name="color" value="#83D086"
-                                    style="margin-left: 10px;">
+                                    style=" width: 100px; ">
+                                 </div> -->
+                                 <div class="flex w-[18%] items-center">
+                                    <!-- Image acts as color picker button -->
+                                    <label for="color-picker1" style="cursor: pointer; margin-left: 15px; margin-top: 10px;">
+                                        <img src="./assets/images/color-picker-img.svg" alt="color-circle" class="w-15" />
+                                    </label>
+                                
+                                    <!-- Hidden color input -->
+                                    <input type="color" id="color-picker1" name="color" value="#83D086"
+                                           style="width: 0; height: 0; opacity: 0; position: absolute;" />
+                                </div>
+
+                                
                             </div>
                         </div>
                     </div>
@@ -410,9 +447,9 @@
                                 width="5%" height="auto" class="uparrow">
                         </div>
                         <div class="addresssec1">
-                            <textarea name="text" id="textArea1" placeholder="Type Here"></textarea>
-                            <select name="Font-family" id="addressFont-family1">
-                                <option selected>Font family</option>
+                            <textarea name="text" id="textArea1" placeholder="Type Here" style="border: 1px dashed red;"></textarea>
+                            <select name="Font-family" id="addressFont-family1" class="inline " style="width: 65%;">
+                                <option selected>Select Font</option>
                                 <option value="Arial">Arial</option>
                                 <option value="Georgia">Georgia</option>
                                 <option value="Times New Roman">Times New Roman</option>
@@ -424,7 +461,7 @@
                                 <option value="Lucida Console">Lucida Console</option>
                                 <option value="Roboto">Roboto</option>
                             </select>
-                            <div style="display: flex; align-items: center;">
+                            <!-- <div style="display: flex; align-items: center;">
                                 <select id="addressfont-style1">
                                     <option value="normal" selected>Normal</option>
                                     <option value="bold">Bold</option>
@@ -433,33 +470,50 @@
                                     <option value="bold italic">Bold Italic</option>
                                 </select>
                                 
-                            </div>
+                            </div> -->
 
-                            <div class="fontSizeDiv">
-                                <p>Font size: </p>
+                            <div class="fontSizeDiv inline ">
+                                <!-- <p>Font size: </p> -->
                                 <input type="number" id="addressnumberInput1" value="16"
-                                    style="margin-left: 10px;">
+                                    style="margin-left: 10px; width: 30%; ">
                             </div>
 
                             <div class="addressalignment-container" style="display: flex; align-items: center;">
+        
+                              <div class="flex row w-[25%] ">
+                                <button class="font-bold w-[50%]"><img src="./assets/images/images/icons/bold-icon.svg"/></button>
+                                <button class="font-bold w-[50%]"><img src="./assets/images/images/icons/italic-icon.svg"/></button>
+                                <button class="font-bold w-[50%]"><img src="./assets/images/images/icons/underline-icon.svg"/></button>
+                            </div>
+
                                 <!-- Alignment Icons -->
                                 <div class="addressalignment1" style="display: flex; align-items: center;">
-                                    <img src="./assets/images/left.png" alt="lefticon" title="lefticon" loading="eager"
-                                        width="5%" height="auto" class="alignment-icon" id="left-align">
-                                    <img src="./assets/images/center.png" alt="centericon" title="centericon"
-                                        loading="eager" width="5%" height="auto" class="alignment-icon"
+                                     <h4>Position</h4>
+                                    <img src="./assets/images/images/icons/left-icon.svg" alt="lefticon" title="lefticon" loading="eager"
+                                        width="100%" height="auto" class="alignment-icon" id="left-align">
+                                    <img src="./assets/images/images/icons/center-icon.svg" alt="centericon" title="centericon"
+                                        loading="eager" width="100%" height="auto" class="alignment-icon"
                                         id="center-align">
-                                    <img src="./assets/images/right.png" alt="righticon" title="righticon"
-                                        loading="eager" width="5%" height="auto" class="alignment-icon"
+                                    <img src="./assets/images/images/icons/right-icon.svg" alt="righticon" title="righticon"
+                                        loading="eager" width="100%" height="auto" class="alignment-icon"
                                         id="right-align">
-                                    <img src="./assets/images/tidyup.png" alt="tidyupicon" title="tidyupicon"
+                                    <!-- <img src="./assets/images/tidyup.png" alt="tidyupicon" title="tidyupicon"
                                         loading="eager" width="5%" height="auto" class="alignment-icon hidden-img"
-                                        id="tidyup-align">
+                                        id="tidyup-align"> -->
                                 </div>
 
                                 <!-- Color Picker -->
-                                <input type="color" id="address-color-picker1" name="color" value="#83D086"
-                                    style="margin-left: 10px;">
+                               <div class="flex w-[18%] items-center">
+                                     <!-- Image acts as color picker button -->
+                                         <label for="color-picker1" style="cursor: pointer; margin-left: 15px; margin-top: 10px;">
+                                             <img src="./assets/images/color-picker-img.svg" alt="color-circle" class="w-15" />
+                                         </label>
+                                     
+                                         <!-- Hidden color input -->
+                                         <input type="color" id="color-picker1" name="color" value="#83D086"
+                                                style="width: 0; height: 0; opacity: 0; position: absolute;" />
+                                    </div>
+
 
                             </div>
 
@@ -606,7 +660,7 @@
             <div class="rightsection" style="position: relative;">
                 <!-- Template Image -->
                 <a style="display: none;">
-                    <img id="right-section-image" src="./assets/images/images/1.50ml hinged container.png" alt="template1"
+                    <img id="right-section-image" src="./50-ml/50ml-G.png" alt="template1"
                         title="template1" loading="eager" width="5%" height="auto">
                 </a>
 

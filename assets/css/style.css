@@ -250,7 +250,7 @@ html {
     display: flex;
     justify-content: space-between;
     padding: 20px;
-    width: 85%;
+    width: 95%;
     height: auto;
     margin: 40px auto;
     overflow: hidden;
@@ -265,7 +265,7 @@ html {
 }
 
 .leftsection {
-    width: 40%;
+    width: 45%;
     height: auto;
 }
 
@@ -303,22 +303,26 @@ select,
 input[type="number"],
 input[type="color"] {
     margin-bottom: 10px;
+    margin-top: 10px;
     padding: 8px;
     width: 100%;
+     border: 1px #DDDDDD solid; 
+     border-radius: 5px;
 }
 
 .alignment-icon {
     /* border: 3px solid red; */
     margin: 0 5px;
     cursor: pointer;
-    width: 15%;
+    width: 35%;
     height: auto;
     padding: 5px;
     transition: background-color 0.3s ease;
     border-radius: 5px;
 }
 .alignment1 img {
-    width: 15%;
+    width: 35%;
+     background-color: #F4F4F4;
 }
 
 .uploadsec1 {
@@ -366,6 +370,7 @@ input[type="color"] {
     color: #323232;
     padding: 5px;
     position: relative;
+    font-weight: 600;
 }
 
 /* .header h2::after {
@@ -456,6 +461,7 @@ input[type="color"] {
     color: #323232;
     padding: 5px;
     position: relative;
+    font-weight: 600;
 }
 
 /* .upload-header h2::after {
@@ -507,14 +513,15 @@ input[type="color"] {
     text-align: center;
     font-family: "Quicksand";
     font-style: "Regular";
-    font-size: 14px;
+    font-size: 11px;
     color: #A9ACB4;
-    font-weight: 700;
+    /* font-weight: 700; */
     padding: 5px;
 }
 
 .active-upload .uploadsec1 {
     display: block;
+        border: 2px dashed red;
 }
 
 .active-upload .upload-header img {
@@ -554,6 +561,7 @@ input[type="color"] {
     color: #323232;
     padding: 5px;
     position: relative;
+    font-weight: 600;
 }
 
 /* .upload-header2 h2::after, .upload-header3 h2::after {
@@ -586,7 +594,7 @@ input[type="color"] {
     font-size: 14px;
     color: #292D32;
     font-weight: 700;
-    padding: 5px;
+    /* padding: 5px; */
 }
 
 .uploadsec2 h4, .uploadsec3 h4 {
@@ -595,8 +603,8 @@ input[type="color"] {
     font-style: "Regular";
     font-size: 14px;
     color: #A9ACB4;
-    font-weight: 700;
-    padding: 5px;
+    /* font-weight: 700; */
+    /* padding: 5px; */
 }
 
 .active-upload .uploadsec2, .active-upload .uploadsec3 {
@@ -643,6 +651,7 @@ input[type="color"] {
     color: #323232;
     padding: 5px;
     position: relative;
+    font-weight: 600;
 }
 
 .companyname-header .uparrow {
@@ -682,7 +691,8 @@ input[type="color"] {
     margin-bottom: 10px;
     width: 100%;
     height: auto;
-    border: none;
+    /* border: none; */
+    border: 1px dashed red;
     background-color: #F4F4F4;
     border-radius: 10px;
     font-family: "Quicksand";
@@ -696,6 +706,7 @@ input[type="color"] {
 
 textarea {
     min-height: 100px;
+      /* border: 1px dashed red; */
 }
 
 #color-picker1 {
@@ -724,9 +735,9 @@ textarea {
 
 .alignment1 {
     display: flex;
-    gap: 10px;
+    /* gap: px; */
     margin-top: 10px;
-    background-color: #F4F4F4;
+    /* background-color: #F4F4F4; */
     width: 70%;
     height: auto;
     padding: 10px;
@@ -766,6 +777,7 @@ textarea {
     color: #323232;
     padding: 5px;
     position: relative;
+    font-weight: 600;
 }
 
 .address-header .uparrow {
@@ -802,6 +814,7 @@ textarea {
     color: #323232;
     padding: 5px;
     position: relative;
+    font-weight: 600;
 }
 
 .customText-header .uparrow {
@@ -838,14 +851,22 @@ textarea {
     font-style: "Semibold";
     color: #323232;
     padding: 8px;
-    font-weight: 700;
-    border: none;
-    background-color: #F4F4F4;
+    /* font-weight: 700; */
+     /* border: 1px dashed red; */
+     
+    /* border: none; */
+   
     border-radius: 10px;
     width: 100%;
     height: auto;
     resize: none;
 }
+
+.addresssec1 textarea{
+ background-color: #f4f4f4;
+}
+
+
 .customTextsec1 textarea,
 .customTextsec1 select {
     margin-top: 10px;
@@ -855,31 +876,40 @@ textarea {
     font-style: "Semibold";
     color: #323232;
     padding: 8px;
-    font-weight: 700;
+    /* font-weight: 700; */
     border: none;
-    background-color: #F4F4F4;
+   
     border-radius: 10px;
     width: 100%;
     height: auto;
     resize: none;
 }
+.customTextsec1 textarea{
+ background-color: #F4F4F4;
+}
 .addressalignment1 {
     display: flex;
-    gap: 10px;
+    /* gap: 10px; */
     margin-top: 10px;
-    background-color: #F4F4F4;
-    padding: 10px;
-    width: 70%;
-}
-.customTextalignment1 {
-    display: flex;
-    gap: 10px;
-    margin-top: 10px;
-    background-color: #F4F4F4;
+   
     padding: 10px;
     width: 70%;
 }
 
+.addressalignment1 img{
+ background-color: #F4F4F4;
+}
+.customTextalignment1 {
+    display: flex;
+   
+    margin-top: 10px;
+   
+    padding: 10px;
+    width: 70%;
+}
+.customTextalignment1 img{
+ background-color: #F4F4F4;
+}
 .active-address .addresssec1 {
     display: block;
 }
@@ -895,6 +925,8 @@ textarea {
 .active-customText .customText-header img {
     transform: rotate(180deg);
     transition: transform 0.3s ease;
+
+   
 }
 @media (max-width: 1500px) {
     .mainsection {
@@ -1290,7 +1322,7 @@ input[type="radio"] {
   
   .close:hover,
   .close:focus {
-    color: black;
+    color: rgb(255, 0, 0);
     text-decoration: none;
     cursor: pointer;
   }
@@ -1779,25 +1811,30 @@ input[type="color"] {
   
 .dropdown {
     position: relative;
-    display: inline-block;
+    /* display: inline-block; */
+    display: flex;
     width: 100%;
 }
 
 .dropdown-button {
-    padding: 10px;
-    font-size: 16px;
-    background-color: #f4f4f4;
+    width: 60%;
+    padding: 5px;
+    font-size: 14px;
+    background-color: #ffffff;
+    border: 1px solid #DDDDDD;
     color: black;
     cursor: pointer;
     border-radius: 5px;
     text-align: center;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+    /* display: flex; */
+    /* justify-content: space-between; */
+    /* align-items: center; */
+    display: inline;
     font-family: "Quicksand";
-    font-style: "Semibold";
+    /* font-style: "Semibold"; */
     color: #323232;
-    font-weight: 700;
+    /* font-weight: 700; */
+    margin: 10px 0;
 }
 
 .dropdown-arrow {
@@ -2146,15 +2183,17 @@ input[type="color"] {
 /* font size div */
 
 .fontSizeDiv {
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    padding: 10px 0px;
+    display: inline;
+    width: 30%;
+   
+    /* align-items: center; */
+    /* justify-content: flex-start; */
+    /* padding: 10px 0px; */
 }
 
 .fontSizeDiv p {
     text-align: start;
-    padding-left: 2%;
+    /* padding-left: 2%; */
     font-family: "Quicksand";
     font-style: "Semibold";
     color: #323232;

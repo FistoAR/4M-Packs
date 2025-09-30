@@ -30,9 +30,9 @@ class MultipleImageManager {
             <div class="uploadsec2" id="uploadsec2" style="display: none;">
                 <div class="upload-area" id="uploadArea2">
                     <input type="file" id="fileInput2" style="display: none" multiple accept="image/*" aria-label="Select multiple images to upload">
-                    <img src="./assets/images/uploadarrow.png" alt="Open file manager" title="Open file manager"
+                    <img src="./assets/images/uploadarrow.svg" alt="Open file manager" title="Open file manager"
                         loading="eager" width="5%" height="auto" id="uploadArrow2" />
-                    <h3 id="uploadText2">Choose multiple images or drag & drop them here</h3>
+                    <h3 id="uploadText2">Choose a file or drag & drop it here</h3>
                     <h4>JPEG, PNG formats, up to 10MB each</h4>
                 </div>
                 <div id="imageList" class="image-list"></div>
@@ -400,7 +400,7 @@ class MultipleImageManager {
 const multipleImageCSS = `
 .upload-area {
     padding: 20px;
-    border: 2px dashed #ccc;
+    border: 1px dashed red;
     border-radius: 8px;
     text-align: center;
     cursor: pointer;

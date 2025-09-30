@@ -19,7 +19,7 @@ function clearCanvas() {
     saveState();
 }
 
-setBackgroundImage('/assets/images/images/1.50ml hinged container.png', false);
+setBackgroundImage('/50-ml/50ml-G.png', false);
 
 
 function setBackgroundImage(url, booleanValue) {

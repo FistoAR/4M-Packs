@@ -108,9 +108,9 @@
         }
 
         .nav-btn.active {
-            border-color: #ff6b35;
+            border-color: #FFB537;
             background: #fff3f0;
-            color: #ff6b35;
+            color: #FFB537;
         }
 
         .nav-btn:hover {
@@ -143,12 +143,12 @@
             background: white;
             border: 2px solid #ddd;
             border-radius: 8px;
-            padding: 10px;
+            /* padding: 10px; */
             text-align: center;
             cursor: pointer;
             transition: all 0.3s ease;
             position: relative;
-            height: 80px;
+            height: 120px;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -156,18 +156,18 @@
         }
 
         .model-item:hover {
-            border-color: #ff6b35;
+            border-color: #FFB537;
         }
 
         .model-item.selected {
-            border-color: #ff6b35;
+            border-color: #FFB537;
             background: #fff3f0;
         }
 
         .model-preview {
-            width: 30px;
-            height: 30px;
-            background: #f0f0f0;
+            width: 150px;
+            height: 80px;
+            /* background: #f0f0f0; */
             border-radius: 4px;
             margin-bottom: 5px;
         }
@@ -179,7 +179,7 @@
         }
 
         .model-specs {
-            font-size: 8px;
+            font-size: 14px;
             color: #666;
         }
 
@@ -200,8 +200,10 @@
         }
 
         .model-viewer {
-            width: 400px;
-            height: 300px;
+            width: 100%;
+            height: 100%;
+            /* width: 400px;
+            height: 300px; */
             /* background: white; */
             border-radius: 8px;
             /* box-shadow: 0 4px 8px rgba(0,0,0,0.1); */
@@ -242,7 +244,7 @@
         }
 
         .model-capacity {
-            font-size: 12px;
+            font-size: 15px;
             color: #161515;
         }
 
@@ -321,9 +323,30 @@
             box-shadow: 0 0 0 2px rgba(255, 107, 53, 0.2);
         }
 
-        .pattern-1 { background: repeating-linear-gradient(45deg, transparent, transparent 2px, #eee 2px, #eee 4px); }
+        /* .pattern-1 { background: repeating-linear-gradient(45deg, transparent, transparent 2px, #eee 2px, #eee 4px); }
         .pattern-2 { background: radial-gradient(circle, #f0f0f0 2px, transparent 2px); background-size: 8px 8px; }
-        .pattern-3 { background: linear-gradient(0deg, #f0f0f0 50%, transparent 50%); background-size: 4px 4px; }
+        .pattern-3 { background: linear-gradient(0deg, #f0f0f0 50%, transparent 50%); background-size: 4px 4px; } */
+
+.pattern-1 {
+  background: url("./50-ml/50ml-G.png");
+  background-repeat: repeat;   
+  background-size: 100%;       
+}
+
+.pattern-2 {
+  background: url("./50-ml/50ml-R.png");
+  background-repeat: repeat;   
+   background-size: 100%;    
+  }
+
+.pattern-3 {
+  background: url("./50-ml/50ml-Y.png");
+  background-repeat: repeat;
+   background-size: 100%;    
+  
+}
+
+
 
         .edit-btn {
             background: #d32f2f;
@@ -476,7 +499,7 @@
                     <div class="model-title" id="modelTitle">4MP-HC-50</div>
                     <div class="model-capacity" id="modelCapacity">50ml Hinged Container</div>
                 </div>
-                <div class="model-viewer">
+                <div class="model-viewer" >
                     <div class="model-placeholder" id="modelPlaceholder">
                         <model-viewer 
                             src="./assets/Final Models/1-50ml Hinged container/1.50ml.glb" 
@@ -487,11 +510,11 @@
                         </model-viewer>
                     </div>
                 </div>
-                <div class="zoom-controls">
+                <!-- <div class="zoom-controls">
                      <button class="zoom-btn" onclick="zoomIn()">+</button>
                     <button class="zoom-btn" onclick="zoomOut()">-</button>
                    
-                </div>
+                </div> -->
             </div>
         </div>
 
@@ -525,19 +548,19 @@
             {
                 name: "ROUND CONTAINER",
                 models: [
-                    { name: "4MP-HC-50", capacity: "50ml Hinged Container", src: "./assets/Final Models/1-50ml Hinged container/1.50ml.glb" },
-                    { name: "4MP-R-120", capacity: "120ml Round Container", src: "./assets/Final Models/2-120ml Round Container/2.120ml round.glb" },
-                    { name: "4MP-R-250", capacity: "250ml Round Container", src: "./assets/Final Models/3-250ml Round Container/3.250ml round.glb" },
-                    { name: "4MP-R-500", capacity: "500ml Round Container", src: "./assets/Final Models/4-500ml Round Container/4.500ml round.glb" },
-                    { name: "4MP-R-750", capacity: "750ml Round Container", src: "./assets/Final Models/5-750ml Round Container/5.750ml round.glb" }
+                    { name: "4MP-HC-50", capacity: "50ml Hinged Container", src: "./assets/Final Models/1-50ml Hinged container/1.50ml.glb", img:"./Render/Render/50 hinged container n.png" },
+                    { name: "4MP-R-120", capacity: "120ml Round Container", src: "./assets/Final Models/2-120ml Round Container/2.120ml round.glb", img:"./Render/Render/120 hinged container n.png" },
+                    { name: "4MP-R-250", capacity: "250ml Round Container", src: "./assets/Final Models/3-250ml Round Container/3.250ml round.glb", img:"./Render/Render/250ml n1.png" },
+                    { name: "4MP-R-500", capacity: "500ml Round Container", src: "./assets/Final Models/4-500ml Round Container/4.500ml round.glb", img:"./Render/Render/4.500ml container.png" },
+                    { name: "4MP-R-750", capacity: "750ml Round Container", src: "./assets/Final Models/5-750ml Round Container/5.750ml round.glb", img:"./Render/Render/5.750ml container n2.png" }
                 ]
             },
             {
                 name: "TAMPER EVIDENT RECTANGULAR CONTAINER",
                 models: [
-                    { name: "4MP-TER-500", capacity: "500ml Tamper Evident Rectangular Container", src: "./assets/Final Models/6-500ml Tamper Evident Rectangular Container" },
-                    { name: "4MP-TER-750", capacity: "750ml Tamper Evident Rectangular Container", src: "./assets/Final Models/7-750ml Tamper Evident Rectangular Container" },
-                    { name: "4MP-TER-1000", capacity: "1000ml Tamper Evident Rectangular Container", src: "./assets/Final Models/8-1000ml Tamper Evident Rectangular Container" },
+                    { name: "4MP-TER-500", capacity: "500ml Tamper Evident Rectangular Container", src: "./assets/Final Models/6-500ml Tamper Evident Rectangular Container", img:"./Render/Render/6 - 500ml Tamper Evident Rectangular Container.png" },
+                    { name: "4MP-TER-750", capacity: "750ml Tamper Evident Rectangular Container", src: "./assets/Final Models/7-750ml Tamper Evident Rectangular Container" , img:"./Render/Render/7 - 750ml Tamper Evident Rectangular Container.png"},
+                    { name: "4MP-TER-1000", capacity: "1000ml Tamper Evident Rectangular Container", src: "./assets/Final Models/8-1000ml Tamper Evident Rectangular Container", img:"./Render/Render/8 - 1000ml Tamper Evident Rectangular Container.png" },
                     // { name: "4MP-HC-125", capacity: "125ml Square Container", src: "models/square/10sq-hc-125.glb" },
                     // { name: "4MP-HC-150", capacity: "150ml Square Container", src: "models/square/12sq-hc-150.glb" }
                 ]
@@ -545,12 +568,12 @@
             {
                 name: "SIPPER GLASS",
                 models: [
-                    { name: "4MP-DC-120", capacity: "120ml  Dessert cup", src: "./assets/Final Models/9-120ml  Dessert cup" },
-                    { name: "4MP-G-250", capacity: "250ml Glass", src: "./assets/Final Models/10-250ml Glass" },
-                    { name: "4MP-SG-250", capacity: "250ml Sipper glass", src: "./assets/Final Models/11-250ml Sipper glass" },
-                    { name: "4MP-GF-250", capacity: "250ml Glass with flat lid", src: "./assets/Final Models/12-350ml Glass with flat lid" },
-                    { name: "4MP-G-350", capacity: "350ml Glass", src: "./assets/Final Models/13-350ml Glass" },
-                    { name: "4MP-SG-350", capacity: "350ml Sipper glass", src: "./assets/Final Models/14-350ml Sipper glass_" }
+                    { name: "4MP-DC-120", capacity: "120ml  Dessert cup", src: "./assets/Final Models/9-120ml  Dessert cup", img:"./Render/Render/120 hinged container n.png" },
+                    { name: "4MP-G-250", capacity: "250ml Glass", src: "./assets/Final Models/10-250ml Glass", img:"./Render/Render/120 hinged container n.png" },
+                    { name: "4MP-SG-250", capacity: "250ml Sipper glass", src: "./assets/Final Models/11-250ml Sipper glass" , img:"./Render/Render/120 hinged container n.png"},
+                    { name: "4MP-GF-250", capacity: "250ml Glass with flat lid", src: "./assets/Final Models/12-350ml Glass with flat lid", img:"./Render/Render/120 hinged container n.png" },
+                    { name: "4MP-G-350", capacity: "350ml Glass", src: "./assets/Final Models/13-350ml Glass", img:"./Render/Render/120 hinged container n.png" },
+                    { name: "4MP-SG-350", capacity: "350ml Sipper glass", src: "./assets/Final Models/14-350ml Sipper glass_" , img:"./Render/Render/120 hinged container n.png"}
                 ]
             }
         ];
@@ -603,7 +626,9 @@ function loadModels() {
         modelElement.onclick = () => selectModel(index);
         
         modelElement.innerHTML = `
-            <div class="model-preview"></div>
+            <div class="model-preview">
+                <img src="${model.img}"/>
+                </div>
             
             <div class="model-specs">${model.capacity}</div>
         `;
@@ -726,9 +751,13 @@ function loadModels() {
         }
 
         // Edit function
+        // function editModel() {
+        //     window.location.href = 'index.html', '_blank';
+        // }
         function editModel() {
-            window.location.href = 'index.html', '_blank';
-        }
+    window.open('index.html', '_blank');
+}
+
 
         // GLB Import function
         function handleGLBImport(event) {

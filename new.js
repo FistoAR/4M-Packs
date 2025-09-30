@@ -35,7 +35,7 @@ class CustomTextManager {
                     <textarea id="customTextArea" placeholder="Type your custom text here"></textarea>
                     
                     <select id="customTextFont-family">
-                        <option selected>Font family</option>
+                        <option selected>Select Font</option>
                         <option value="Arial">Arial</option>
                         <option value="Georgia">Georgia</option>
                         <option value="Times New Roman">Times New Roman</option>
@@ -48,35 +48,44 @@ class CustomTextManager {
                         <option value="Roboto">Roboto</option>
                     </select>
                     
-                    <select id="customTextFont-style">
-                        <option value="normal" selected>Normal</option>
-                        <option value="bold">Bold</option>
-                        <option value="italic">Italic</option>
-                        <option value="underline">Underline</option>
-                        <option value="bold italic">Bold Italic</option>
-                    </select>
+                   
                     
                     <div class="fontSizeDiv">
-                        <p>Font size: </p>
+                        
                         <input type="number" id="customTextFontSize" value="16" min="8" max="72">
                     </div>
                     
                     <div class="customTextalignment-container" style="display: flex; align-items: center; ">
+                     <div class="flex row w-[25%] ">
+                                <button class="font-bold w-[50%]"><img src="./assets/images/images/icons/bold-icon.svg"/></button>
+                                <button class="font-bold w-[50%]"><img src="./assets/images/images/icons/italic-icon.svg"/></button>
+                                <button class="font-bold w-[50%]"><img src="./assets/images/images/icons/underline-icon.svg"/></button>
+                            </div>
+
                         <div class="customTextalignment1" style="display: flex; align-items: center;">
-                            <img src="./assets/images/left.png" alt="lefticon" title="lefticon" loading="eager"
-                                width="5%" height="auto" class="alignment-icon" data-align="left">
-                            <img src="./assets/images/center.png" alt="centericon" title="centericon"
-                                loading="eager" width="5%" height="auto" class="alignment-icon" data-align="center">
-                            <img src="./assets/images/right.png" alt="righticon" title="righticon"
-                                loading="eager" width="5%" height="auto" class="alignment-icon" data-align="right">
-                           
+                                <h4>Position</h4>
+                                    <img src="./assets/images/images/icons/left-icon.svg" alt="lefticon" title="lefticon" loading="eager"
+                                        width="100%" height="auto" class="alignment-icon" id="left-align">
+                                    <img src="./assets/images/images/icons/center-icon.svg" alt="centericon" title="centericon"
+                                        loading="eager" width="100%" height="auto" class="alignment-icon"
+                                        id="center-align">
+                                    <img src="./assets/images/images/icons/right-icon.svg" alt="righticon" title="righticon"
+                                        loading="eager" width="100%" height="auto" class="alignment-icon"
+                                        id="right-align">
                         </div>
-                        <input type="color" id="customTextColor" name="color" value="#b42929ff" style=" width: 30%; border: none;">
+                          <div class="flex w-[18%] items-center">
+                                     <!-- Image acts as color picker button -->
+                                         <label for="color-picker1" style="cursor: pointer; margin-left: 15px; margin-top: 10px;">
+                                             <img src="./assets/images/color-picker-img.svg" alt="color-circle" class="w-15" />
+                                         </label>
+                                     
+                                         <!-- Hidden color input -->
+                                         <input type="color" id="color-picker1" name="color" value="#83D086"
+                                                style="width: 0; height: 0; opacity: 0; position: absolute;" />
+                                    </div>
                     </div>
                     
-                    <div class="custom-text-actions">
-                        <button id="deleteCustomTextBtn" class="delete-custom-text-btn">Delete Text</button>
-                    </div>
+                   
                 </div>
             </div>
         `;
@@ -135,7 +144,7 @@ class CustomTextManager {
         if (customTextSec.style.display === 'none' || !customTextSec.style.display) {
             customTextSec.style.display = 'block';
             customTextSection.classList.add('active-customText');
-            arrow.src = './assets/images/uparrow.png';
+            arrow.src = './assets/images/downarrow.png';
         } else {
             customTextSec.style.display = 'none';
             customTextSection.classList.remove('active-customText');
@@ -412,7 +421,7 @@ class CustomTextManager {
 // CSS for custom text styling (add this to your CSS file)
 const customTextCSS = `
 .add-custom-text-btn {
-    background-color: #007bff;
+    background-color: #ff0000ff;
     color: white;
     border: none;
     padding: 10px 15px;
@@ -423,7 +432,7 @@ const customTextCSS = `
 }
 
 .add-custom-text-btn:hover {
-    background-color: #0056b3;
+    background-color: #ff0000ff;
 }
 
 .custom-text-list {
@@ -449,7 +458,7 @@ const customTextCSS = `
 }
 
 .custom-text-item.active {
-    background-color: #007bff;
+    background-color: #fc0000ff;
     color: white;
 }
 
@@ -469,20 +478,30 @@ const customTextCSS = `
     padding-top: 15px;
 }
 
-.custom-text-controls textarea,
+
+
 .custom-text-controls select,
 .custom-text-controls input {
     margin-bottom: 10px;
     padding: 8px;
-    width: 100%;
-    border: 1px solid #ced4da;
+   
+    border: 1px solid #DDDDDD;
     border-radius: 4px;
+}
+    .custom-text-controls textarea{
+
+    border: 1px dashed red;
 }
 
 .custom-text-actions {
     margin-top: 15px;
 }
-
+.custom-text-controls select{
+ width: 60%;
+}
+ .custom-text-controls input{
+ width: 30%;
+ }
 .delete-custom-text-btn {
     background-color: #dc3545;
     color: white;
@@ -524,3 +543,30 @@ document.addEventListener('DOMContentLoaded', function() {
         }, 1000);
     }
 });
+
+
+
+
+
+
+
+//  <select id="customTextFont-style">
+//                         <option value="normal" selected>Normal</option>
+//                         <option value="bold">Bold</option>
+//                         <option value="italic">Italic</option>
+//                         <option value="underline">Underline</option>
+//                         <option value="bold italic">Bold Italic</option>
+//                     </select>
+
+
+
+
+
+
+
+
+
+
+//  <div class="custom-text-actions">
+//                         <button id="deleteCustomTextBtn" class="delete-custom-text-btn">Delete Text</button>
+//                     </div>
